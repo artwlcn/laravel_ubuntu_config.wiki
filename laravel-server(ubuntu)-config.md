@@ -133,6 +133,14 @@ ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'PASSWORD
 flush privileges;
 quit
 
+//phpmyadmin
+<VirtualHost *:81>
+        ServerAdmin webmaster@localhost
+        DocumentRoot /var/www/html/phpmyadmin
+        ErrorLog ${APACHE_LOG_DIR}/error.phpmyadmin.log
+        CustomLog ${APACHE_LOG_DIR}/access.phpmyadmin.log combined
+</VirtualHost>
+
 
 service mysql restart
 
