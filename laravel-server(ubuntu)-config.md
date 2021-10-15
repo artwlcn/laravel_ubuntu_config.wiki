@@ -117,11 +117,21 @@ vim /etc/apache2/ports.conf
 
 add port 81
 
-update mysql.user set authentication_string=PASSWORD('xxx'), plugin='mysql_native_password' where user='root';
+#update mysql root password
 
-//OR IN MYSQL 8
+#get [client] user and pass
+vim /etc/mysql/debian.cnf
+
+mysql -u debian-sys-maint -p
+
+input password
+
+use mysql
+
 ALTER USER 'root'@'localhost' IDENTIFIED BY 'xxx';
 ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'PASSWORD';
+flush privileges;
+quit
 
 
 service mysql restart
