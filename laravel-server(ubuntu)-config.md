@@ -26,12 +26,15 @@ sudo apt-get install php-imagick
 
 
 //composer
-sudo apt install composer
-//或
-curl -sS https://getcomposer.org/installer | php
-sudo mv composer.phar /usr/local/bin/composer
-composer config -g repo.packagist composer https://packagist.phpcomposer.com
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
 
+php -r "if (hash_file('sha384', 'composer-setup.php') === '906a84df04cea2aa72f40b5f787e49f22d4c2f19492ac310e8cba5b96ac8b64115ac402c8cd292b8a03482574915d1a8') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+
+php composer-setup.php
+
+php -r "unlink('composer-setup.php');"
+
+sudo mv composer.phar /usr/local/bin/composer
 
 可选
 sudo apt-get install php7.4-gd
