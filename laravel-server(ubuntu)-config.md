@@ -68,7 +68,7 @@ sudo apt install curl
 
 sudo apt-get install git
 
-apt-get install zip
+sudo apt-get install zip
 
 sudo apt install zip unzip php7.4-zip
 
