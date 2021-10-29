@@ -74,7 +74,7 @@ sudo apt install zip unzip php7.4-zip
 
 sudo a2enmod rewrite
 
-apt install vim
+sudo apt install vim
 
 vim /etc/apache2/apache2.conf
 AllowOverride None -> AllowOverride All
