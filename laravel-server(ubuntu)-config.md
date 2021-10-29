@@ -107,8 +107,6 @@ php artisan key:generate
 ```
 phpmyadmin
 sudo apt-get install mysql-server
-sudo apt-get install php-mbstring
-sudo apt-get install php-gettext
 sudo apt-get install phpmyadmin
 sudo ln -s /usr/share/phpmyadmin /var/www/html/phpmyadmin
 
