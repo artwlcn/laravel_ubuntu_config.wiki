@@ -22,7 +22,7 @@ sudo apt-get install php7.4-gd
 //imagemagick
 sudo apt-get install imagemagick
 
-sudo apt-get install php-imagick
+sudo apt-get install php7.4-imagick
 
 
 //composer
