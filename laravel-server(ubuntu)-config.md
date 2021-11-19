@@ -241,7 +241,45 @@ https://certbot.eff.org/
 
 sudo snap install --classic certbot
 
+#单独生成证书，不安装
+certbot certonly -d xxx.xxx.com
+
 sudo certbot --apache
 
 sudo certbot renew --dry-run
+```
+
+示例配置
+
+`vim /etc/apache2/sites-enabled/000-default.conf`
+
+```
+<VirtualHost *:80>
+        ServerName xxx.xxx.com
+        ServerAdmin webmaster@localhost
+        DocumentRoot /var/www/html/xxx.xxx.com/public
+        ErrorLog ${APACHE_LOG_DIR}/xxx.error.phpmyadmin.log
+        CustomLog ${APACHE_LOG_DIR}/xxx.access.phpmyadmin.log combined
+RewriteEngine on
+RewriteCond %{SERVER_NAME} =xxx.xxx.com
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+```
+
+`vim /etc/apache2/sites-enabled/000-default-le-ssl.conf`
+
+```
+<IfModule mod_ssl.c>
+<VirtualHost *:443>
+        ServerName xxx.xxx.com
+        ServerAdmin webmaster@localhost
+        DocumentRoot /var/www/html/xxx.xxx.com/public
+        ErrorLog ${APACHE_LOG_DIR}/xxx.error.phpmyadmin.log
+        CustomLog ${APACHE_LOG_DIR}/xxx.access.phpmyadmin.log combined
+
+Include /etc/letsencrypt/options-ssl-apache.conf
+SSLCertificateFile /etc/letsencrypt/live/xxx.xxx.com/fullchain.pem
+SSLCertificateKeyFile /etc/letsencrypt/live/xxx.xxx.com/privkey.pem
+</VirtualHost>
+</IfModule>
 ```
