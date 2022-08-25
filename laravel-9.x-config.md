@@ -16,11 +16,11 @@ sudo apt update
 
 sudo apt install php8.1
 
-sudo apt-get install -y php8.1-fpm php8.1-mysql php8.1-curl php8.1-json php8.1-mbstring php8.1-xml  php8.1-intl
+sudo apt install -y php8.1-fpm php8.1-mysql php8.1-curl php8.1-mbstring php8.1-xml  php8.1-intl
 
-sudo apt-get install openssl
+sudo apt install openssl
 
-sudo apt-get install php8.1-gd
+sudo apt install php8.1-gd
 
 
 sudo apt-get install apache2
@@ -28,7 +28,7 @@ sudo apt-get install apache2
 //imagemagick
 sudo apt-get install imagemagick
 
-sudo apt-get install php7.4-imagick
+sudo apt-get install php8.1-imagick
 
 
 //composer
