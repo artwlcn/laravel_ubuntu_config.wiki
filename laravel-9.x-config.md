@@ -23,12 +23,12 @@ sudo apt install openssl
 sudo apt install php8.1-gd
 
 
-sudo apt-get install apache2
+sudo apt install apache2
 
 //imagemagick
-sudo apt-get install imagemagick
+sudo apt install imagemagick
 
-sudo apt-get install php8.1-imagick
+sudo apt install php8.1-imagick
 
 
 //composer
@@ -44,38 +44,38 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 
 可选
-sudo apt-get install php8.1-gd
-sudo apt-get install php8.1-soap
-sudo apt-get install php8.1-gmp    
-sudo apt-get install php8.1-odbc       
-sudo apt-get install php8.1-pspell     
-sudo apt-get install php8.1-bcmath   
-sudo apt-get install php8.1-enchant    
-sudo apt-get install php8.1-imap       
-sudo apt-get install php8.1-ldap       
-sudo apt-get install php8.1-opcache
-sudo apt-get install php8.1-readline   
-sudo apt-get install php8.1-sqlite3    
-sudo apt-get install php8.1-xmlrpc
-sudo apt-get install php8.1-bz2
-sudo apt-get install php8.1-interbase
-sudo apt-get install php8.1-pgsql      
-sudo apt-get install php8.1-recode     
-sudo apt-get install php8.1-sybase     
-sudo apt-get install php8.1-xsl
-sudo apt-get install php8.1-cgi        
-sudo apt-get install php8.1-dba 
-sudo apt-get install php8.1-phpdbg     
-sudo apt-get install php8.1-snmp       
-sudo apt-get install php8.1-tidy       
-sudo apt-get install php8.1-zip
+sudo apt install php8.1-gd
+sudo apt install php8.1-soap
+sudo apt install php8.1-gmp    
+sudo apt install php8.1-odbc       
+sudo apt install php8.1-pspell     
+sudo apt install php8.1-bcmath   
+sudo apt install php8.1-enchant    
+sudo apt install php8.1-imap       
+sudo apt install php8.1-ldap       
+sudo apt install php8.1-opcache
+sudo apt install php8.1-readline   
+sudo apt install php8.1-sqlite3    
+sudo apt install php8.1-xmlrpc
+sudo apt install php8.1-bz2
+sudo apt install php8.1-interbase
+sudo apt install php8.1-pgsql      
+sudo apt install php8.1-recode     
+sudo apt install php8.1-sybase     
+sudo apt install php8.1-xsl
+sudo apt install php8.1-cgi        
+sudo apt install php8.1-dba 
+sudo apt install php8.1-phpdbg     
+sudo apt install php8.1-snmp       
+sudo apt install php8.1-tidy       
+sudo apt install php8.1-zip
 
 
 sudo apt install curl
 
-sudo apt-get install git
+sudo apt install git
 
-sudo apt-get install zip
+sudo apt install zip
 
 sudo apt install zip unzip php8.1-zip
 
