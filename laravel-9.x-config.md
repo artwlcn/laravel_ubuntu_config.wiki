@@ -92,6 +92,8 @@ AllowOverride None -> AllowOverride All
 
 ```
 
+//composer create-project laravel/laravel example-app
+
 git clone code xxx
 
 cd xxx
