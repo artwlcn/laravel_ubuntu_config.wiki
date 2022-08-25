@@ -44,31 +44,31 @@ php -r "unlink('composer-setup.php');"
 sudo mv composer.phar /usr/local/bin/composer
 
 可选
-sudo apt-get install php7.4-gd
-sudo apt-get install php7.4-soap
-sudo apt-get install php7.4-gmp    
-sudo apt-get install php7.4-odbc       
-sudo apt-get install php7.4-pspell     
-sudo apt-get install php7.4-bcmath   
-sudo apt-get install php7.4-enchant    
-sudo apt-get install php7.4-imap       
-sudo apt-get install php7.4-ldap       
-sudo apt-get install php7.4-opcache
-sudo apt-get install php7.4-readline   
-sudo apt-get install php7.4-sqlite3    
-sudo apt-get install php7.4-xmlrpc
-sudo apt-get install php7.4-bz2
-sudo apt-get install php7.4-interbase
-sudo apt-get install php7.4-pgsql      
-sudo apt-get install php7.4-recode     
-sudo apt-get install php7.4-sybase     
-sudo apt-get install php7.4-xsl
-sudo apt-get install php7.4-cgi        
-sudo apt-get install php7.4-dba 
-sudo apt-get install php7.4-phpdbg     
-sudo apt-get install php7.4-snmp       
-sudo apt-get install php7.4-tidy       
-sudo apt-get install php7.4-zip
+sudo apt-get install php8.1-gd
+sudo apt-get install php8.1-soap
+sudo apt-get install php8.1-gmp    
+sudo apt-get install php8.1-odbc       
+sudo apt-get install php8.1-pspell     
+sudo apt-get install php8.1-bcmath   
+sudo apt-get install php8.1-enchant    
+sudo apt-get install php8.1-imap       
+sudo apt-get install php8.1-ldap       
+sudo apt-get install php8.1-opcache
+sudo apt-get install php8.1-readline   
+sudo apt-get install php8.1-sqlite3    
+sudo apt-get install php8.1-xmlrpc
+sudo apt-get install php8.1-bz2
+sudo apt-get install php8.1-interbase
+sudo apt-get install php8.1-pgsql      
+sudo apt-get install php8.1-recode     
+sudo apt-get install php8.1-sybase     
+sudo apt-get install php8.1-xsl
+sudo apt-get install php8.1-cgi        
+sudo apt-get install php8.1-dba 
+sudo apt-get install php8.1-phpdbg     
+sudo apt-get install php8.1-snmp       
+sudo apt-get install php8.1-tidy       
+sudo apt-get install php8.1-zip
 
 
 sudo apt install curl
@@ -77,7 +77,7 @@ sudo apt-get install git
 
 sudo apt-get install zip
 
-sudo apt install zip unzip php7.4-zip
+sudo apt install zip unzip php8.1-zip
 
 sudo a2enmod rewrite
 
