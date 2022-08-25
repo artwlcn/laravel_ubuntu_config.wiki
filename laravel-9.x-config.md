@@ -1,23 +1,29 @@
-# install php7.4 & apache2 & mysql
+# install php 8.1.9 & apache2 & mysql
+
+ubuntu 20.04 64
 
 ```
-sudo apt-get update
 
-sudo apt-get install apache2
+sudo apt update && sudo apt -y upgrade
 
-sudo apt --fix-broken install python-pycurl python-apt
+sudo apt update
 
-sudo apt-get install software-properties-common
+sudo apt install lsb-release ca-certificates apt-transport-https software-properties-common -y
 
-sudo add-apt-repository ppa:ondrej/php && sudo apt-get update
+sudo add-apt-repository ppa:ondrej/php
 
-sudo apt-get -y install php7.4
+sudo apt update
 
-sudo apt-get install -y php7.4-fpm php7.4-mysql php7.4-curl php7.4-json php7.4-mbstring php7.4-xml  php7.4-intl
+sudo apt install php8.1
+
+sudo apt-get install -y php8.1-fpm php8.1-mysql php8.1-curl php8.1-json php8.1-mbstring php8.1-xml  php8.1-intl
 
 sudo apt-get install openssl
 
-sudo apt-get install php7.4-gd
+sudo apt-get install php8.1-gd
+
+
+sudo apt-get install apache2
 
 //imagemagick
 sudo apt-get install imagemagick
