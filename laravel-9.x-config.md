@@ -155,6 +155,30 @@ service mysql restart
 service apache2 restart
 ```
 
+# update phpMyAdmin
+
+```
+cd /usr/share
+sudo wget https://files.phpmyadmin.net/phpMyAdmin/5.2.0/phpMyAdmin-5.2.0-all-languages.tar.gz
+sudo tar -xvzf phpMyAdmin-5.2.0-all-languages.tar.gz
+
+sudo mv phpmyadmin phpmyadmin_bak
+
+sudo mv phpMyAdmin-5.2.0-all-languages phpmyadmin
+
+cd phpmyadmin
+
+sudo cp config.sample.inc.php config.inc.php
+
+sudo vim config.inc.php
+
+
+$cfg['blowfish_secret'] = '[32chars]';
+
+sudo mkdir tmp
+sudo chmod 777 -R tmp
+```
+
 # expires enable
 
 ```
