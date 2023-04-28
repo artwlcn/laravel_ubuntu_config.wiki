@@ -6,22 +6,11 @@ ubuntu 20.04 64
 
 sudo apt update && sudo apt -y upgrade
 
-sudo apt update
-
-sudo apt install lsb-release ca-certificates apt-transport-https software-properties-common -y
+sudo apt install -y lsb-release ca-certificates apt-transport-https software-properties-common
 
 sudo add-apt-repository ppa:ondrej/php
 
-sudo apt update
-
-sudo apt install php8.1
-
-sudo apt install -y php8.1-fpm php8.1-mysql php8.1-curl php8.1-mbstring php8.1-xml  php8.1-intl
-
-sudo apt install openssl
-
-sudo apt install php8.1-gd
-
+sudo apt install -y php8.1 php8.1-fpm php8.1-mysql php8.1-curl php8.1-mbstring php8.1-xml  php8.1-intl openssl php8.1-gd
 
 sudo apt install apache2
 
@@ -71,17 +60,9 @@ sudo apt install php8.1-tidy
 sudo apt install php8.1-zip
 
 
-sudo apt install curl
-
-sudo apt install git
-
-sudo apt install zip
-
-sudo apt install zip unzip php8.1-zip
+sudo apt install curl git zip unzip php8.1-zip vim
 
 sudo a2enmod rewrite
-
-sudo apt install vim
 
 vim /etc/apache2/apache2.conf
 AllowOverride None -> AllowOverride All
@@ -313,6 +294,31 @@ RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
 Include /etc/letsencrypt/options-ssl-apache.conf
 SSLCertificateFile /etc/letsencrypt/live/xxx.xxx.com/fullchain.pem
 SSLCertificateKeyFile /etc/letsencrypt/live/xxx.xxx.com/privkey.pem
+</VirtualHost>
+</IfModule>
+
+<VirtualHost *:80>
+        ServerName xxx
+        ServerAdmin webmaster@localhost
+
+        ProxyPass        / http://xxx:xxx/
+        ProxyPassReverse / http://xxx:xxx/
+
+        ErrorLog ${APACHE_LOG_DIR}/site.error.log
+        CustomLog ${APACHE_LOG_DIR}/site.access.log combined
+</VirtualHost>
+
+<IfModule mod_ssl.c>
+<VirtualHost *:443>
+        ServerName xxx.xxx.team
+        ServerAdmin webmaster@localhost
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+        Include /etc/letsencrypt/options-ssl-apache.conf
+        SSLCertificateFile /etc/letsencrypt/live/xxx/fullchain.pem
+        SSLCertificateKeyFile /etc/letsencrypt/live/xxx/privkey.pem
+        ProxyPass       /       http://xxx:xxx/
+        ProxyPassReverse /      http://xxx:xxx/
 </VirtualHost>
 </IfModule>
 ```
