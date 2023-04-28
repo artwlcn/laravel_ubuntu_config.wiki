@@ -296,7 +296,12 @@ SSLCertificateFile /etc/letsencrypt/live/xxx.xxx.com/fullchain.pem
 SSLCertificateKeyFile /etc/letsencrypt/live/xxx.xxx.com/privkey.pem
 </VirtualHost>
 </IfModule>
+```
 
+# http https proxy
+`sudo a2enmod proxy_http`
+
+```
 <VirtualHost *:80>
         ServerName xxx
         ServerAdmin webmaster@localhost
@@ -307,7 +312,9 @@ SSLCertificateKeyFile /etc/letsencrypt/live/xxx.xxx.com/privkey.pem
         ErrorLog ${APACHE_LOG_DIR}/site.error.log
         CustomLog ${APACHE_LOG_DIR}/site.access.log combined
 </VirtualHost>
+```
 
+```
 <IfModule mod_ssl.c>
 <VirtualHost *:443>
         ServerName xxx.xxx.team
