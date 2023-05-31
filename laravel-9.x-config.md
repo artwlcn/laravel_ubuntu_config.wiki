@@ -263,6 +263,15 @@ sudo certbot --apache
 sudo certbot renew --dry-run
 ```
 
+#通过txt记录生成证书（可以在任何机器上操作）
+```
+certbot -d example.com --manual --preferred-challenges dns certonly
+
+#添加txt记录，然后用 dig 命令进行验证
+
+dig -t txt _acme-challenge.DOMAIN
+```
+
 示例配置
 
 `vim /etc/apache2/sites-enabled/000-default.conf`
