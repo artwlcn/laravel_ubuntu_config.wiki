@@ -263,16 +263,21 @@ sudo certbot --apache
 sudo certbot renew --dry-run
 ```
 
-#通过txt记录生成证书（可以在任何机器上操作）
+## 通过txt记录生成证书
+
+这种方式可以在任何机器上操作，通过DNS的TXT记录验证权限
+
 ```
+#请求生成证书，会停在等待添加txt解析的地方
 certbot -d example.com --manual --preferred-challenges dns certonly
 
 #添加txt记录，然后用 dig 命令进行验证
-
 dig -t txt _acme-challenge.DOMAIN
+
+#验证解析生效后，Enter确认即可生成新证书
 ```
 
-示例配置
+## https示例配置
 
 `vim /etc/apache2/sites-enabled/000-default.conf`
 
@@ -337,4 +342,29 @@ SSLCertificateKeyFile /etc/letsencrypt/live/xxx.xxx.com/privkey.pem
         ProxyPassReverse /      http://xxx:xxx/
 </VirtualHost>
 </IfModule>
+```
+
+# www.domain.com 自动转到 domain.com
+```
+<VirtualHost abc.com:80>
+        ServerName abc.com
+        ServerAdmin webmaster@localhost
+        DocumentRoot /var/www/abc/public
+        ErrorLog ${APACHE_LOG_DIR}/site.error.log
+        CustomLog ${APACHE_LOG_DIR}/site.access.log combined
+RewriteEngine on
+RewriteCond %{SERVER_NAME} =abc.com
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+
+<VirtualHost www.abc.com:80>
+        ServerName www.abc.com
+        ServerAdmin webmaster@localhost
+        DocumentRoot /var/www/abc/public
+        ErrorLog ${APACHE_LOG_DIR}/site.error.log
+        CustomLog ${APACHE_LOG_DIR}/site.access.log combined
+RewriteEngine on
+RewriteCond %{SERVER_NAME} =www.abc.com
+RewriteRule ^ https://abc.com%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
 ```
