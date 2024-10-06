@@ -14,6 +14,8 @@ sudo apt install -y php8.1 php8.1-fpm php8.1-mysql php8.1-curl php8.1-mbstring p
 
 sudo apt install apache2
 
+sudo apt install libapache2-mod-php
+
 //imagemagick
 sudo apt install imagemagick
 
