@@ -97,7 +97,7 @@ php artisan key:generate
 # mysql & phpmyadmin
 
 ```
-phpmyadmin
+# phpmyadmin
 sudo apt install mysql-server
 sudo apt install phpmyadmin
 sudo ln -s /usr/share/phpmyadmin /var/www/html/phpmyadmin
@@ -142,12 +142,12 @@ service apache2 restart
 
 ```
 cd /usr/share
-sudo wget https://files.phpmyadmin.net/phpMyAdmin/5.2.0/phpMyAdmin-5.2.0-all-languages.tar.gz
-sudo tar -xvzf phpMyAdmin-5.2.0-all-languages.tar.gz
+sudo wget https://files.phpmyadmin.net/phpMyAdmin/5.2.1/phpMyAdmin-5.2.1-all-languages.tar.gz
+sudo tar -xvzf phpMyAdmin-5.2.1-all-languages.tar.gz
 
 sudo mv phpmyadmin phpmyadmin_bak
 
-sudo mv phpMyAdmin-5.2.0-all-languages phpmyadmin
+sudo mv phpMyAdmin-5.2.1-all-languages phpmyadmin
 
 cd phpmyadmin
 
